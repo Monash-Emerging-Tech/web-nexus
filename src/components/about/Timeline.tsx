@@ -1,11 +1,14 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 
 export interface TimelineEntry {
   date: string;
   title: string;
   description: string;
+  /** Optional content rendered under the description, e.g. a link or button. */
+  extra?: ReactNode;
 }
 
 const entryVariants = {
@@ -24,6 +27,7 @@ const TimelineCard = ({ entry }: { entry: TimelineEntry }) => (
     <p className="mt-2 font-offbit text-lg leading-relaxed text-white/70">
       {entry.description}
     </p>
+    {entry.extra}
   </div>
 );
 

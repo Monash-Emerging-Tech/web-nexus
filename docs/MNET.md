@@ -4,7 +4,8 @@
 > workspace, the MNET Google Drive (handover documents, draft constitution, 2025 prospectus,
 > METTA-era onboarding docs, MOUs), the legacy site, public channels, the 2024/2025 End of Year
 > Reports to MSTI, and the Monash Student Teams shared drive (see [STUDENT-TEAMS.md](STUDENT-TEAMS.md)).
-> Last updated: 2026-07-10 (evening pass: meetings, Mepo, ecosystem, EOY data).
+> Last updated: 2026-11-15 (founding attribution); previously 2026-07-10 (evening pass:
+> meetings, Mepo, ecosystem, EOY data).
 
 ## Identity
 
@@ -44,6 +45,24 @@ digital into the real". MNET serves as a nexus between **students, industry, and
 "diversity of perspective breeds innovation"; "we model ourselves off the world changers of
 today to make world changers for tomorrow."
 - Join form: https://docs.google.com/forms/d/e/1FAIpQLSej1jyIYU_dy2uJqEs5zUvNY1GUN-6eN2DqxCbb2ucnYrTI7Q/viewform
+
+## Founding
+
+Confirmed by the founder, Rohan Kalanje, on 2026-11-15. This is the canonical attribution —
+use it wherever the site or documents talk about who started the team.
+
+- **Founder of MNET: Rohan Kalanje — sole founder.** Rohan rebuilt the team from the ground up
+  and established MNET (name approved by FIT on 4 July 2024), then served as its first Team Lead
+  until the handover on 15 July 2025.
+- **METTA era only:** Rohan Kalanje and **Jackie Ho** were **co-leads** of the predecessor team,
+  METTA. That co-lead title does not carry over to MNET — do not describe Jackie as a
+  co-founder of MNET.
+- **The original eight (founding group):** Rohan Kalanje (Founder), Jackie Ho, Phoebe Zhang,
+  Edric Lay, Richard Liu, Alicia Karliner, Ayomide Ayorinde, Jordan Z. On the site the other
+  seven are credited as **Founding members**, on equal footing with the founder.
+- **On the site:** deliberately understated. The July 2024 entry of the About Us History
+  timeline carries a small "The founding group" link that opens a popup listing all eight by
+  name (`src/components/about/FoundingGroup.tsx`). Names only for now - no headshots.
 
 ## Mepo — the mascot
 

@@ -11,21 +11,26 @@ import {
 import OurValues from "@/components/OurValues/OurValues";
 import Timeline, { TimelineEntry } from "@/components/about/Timeline";
 import MascotEthos from "@/components/about/MascotEthos";
+import FoundingGroup from "@/components/about/FoundingGroup";
 
 // Dates/details verified 2026-07-10 against the MNET Drive, Notion and the
 // 2024/2025 End of Year Reports to MSTI (see docs/MNET.md + docs/STUDENT-TEAMS.md).
+// Founding attribution confirmed by the founder 2026-11-15: Rohan Kalanje alone
+// founded MNET; Rohan and Jackie Ho co-led in the METTA era only. The original
+// eight are credited in the FoundingGroup popup on the July 2024 entry.
 const HISTORY: TimelineEntry[] = [
   {
     date: "2022",
     title: "The METTA era",
     description:
-      "The team begins as METTA - Monash Emerging Technology Themes and Applications - incubated under eSolutions VARS, Monash's virtual and augmented reality services group.",
+      "The team begins as METTA - Monash Emerging Technology Themes and Applications - incubated under eSolutions VARS, Monash's virtual and augmented reality services group. In this era the team is co-led by Rohan Kalanje and Jackie Ho.",
   },
   {
     date: "July 2024",
     title: "METTA becomes MNET",
     description:
-      "After a ground-up rebuild, the Faculty of IT approves our new name on 4 July 2024: Monash Nexus for Emerging Technologies. A nexus between students, researchers and industry.",
+      "After a ground-up rebuild by founder Rohan Kalanje and an original group of eight, the Faculty of IT approves our new name on 4 July 2024: Monash Nexus for Emerging Technologies. A nexus between students, researchers and industry.",
+    extra: <FoundingGroup />,
   },
   {
     date: "Mid 2024",
