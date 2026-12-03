@@ -245,9 +245,11 @@ const Hero: React.FC<HeroProps> = ({ flashbackUrls = [], upcomingEvent = null })
               </h2>
               <div className={`flex items-center justify-center md:justify-start mt-0.5 ${isGlitching ? "glitch-soft" : ""}`}>
                 <p className="font-offbit md:text-xl text-xs tracking-wide">
-                  {typedText}
+                  {/* Zero-width space keeps the line's height while the text is empty,
+                      so the hero doesn't jump between words. */}
+                  {typedText || "​"}
                 </p>
-                <span className="ml-1 w-1.5 h-0.5 bg-white animate-pulse" />
+                <span className="hero-caret ml-1 h-3.5 w-2 bg-white md:h-5 md:w-3" aria-hidden="true" />
               </div>
               <div className="w-full flex flex-row items-center gap-4 justify-center md:justify-start mt-3">
                 <OurWorkButton />
