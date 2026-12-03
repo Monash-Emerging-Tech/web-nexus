@@ -2,7 +2,7 @@
 
 // Desktop "menu preview" on the home hero: the MENU dropdown's options, already
 // open, in a see-through panel beside the headline, so first-time visitors see
-// the four sections without clicking or scrolling. It teaches where they live
+// the sections without clicking or scrolling. It teaches where they live
 // with a staged "deploy" out of the MENU button: a cursor-style dot pops out of
 // the button, travels to the panel's top edge, stretches into a line and opens
 // downward into the panel, then the rows stagger in. Scrolling plays it in
@@ -395,7 +395,7 @@ const MenuPreview = ({ menuOpen }: { menuOpen: boolean }) => {
                   href={section.href}
                   data-ccursor
                   onClick={handleLinkClick}
-                  className="group flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition-[translate,background-color] duration-200 ease-out hover:-translate-x-1.5 hover:bg-white/10 focus-visible:-translate-x-1.5 focus-visible:bg-white/10"
+                  className="group flex flex-col gap-0.5 rounded-xl px-3 py-2.5 [@media(max-height:660px)]:py-1.5 transition-[translate,background-color] duration-200 ease-out hover:-translate-x-1.5 hover:bg-white/10 focus-visible:-translate-x-1.5 focus-visible:bg-white/10"
                 >
                   <span className="font-offbit text-[18px] leading-tight font-bold tracking-wide text-white uppercase transition-colors duration-200 group-hover:text-[#DC003B] group-focus-visible:text-[#DC003B]">
                     {section.label}
@@ -416,7 +416,7 @@ const MenuPreview = ({ menuOpen }: { menuOpen: boolean }) => {
             <a
               href={homeContent.nav.contactHref}
               data-ccursor
-              className="group font-offbit flex items-center gap-3 rounded-xl px-3 py-2.5 text-base font-bold text-white transition-[translate,background-color] duration-200 ease-out hover:-translate-x-1.5 hover:bg-white/10 focus-visible:-translate-x-1.5 focus-visible:bg-white/10"
+              className="group font-offbit flex items-center gap-3 rounded-xl px-3 py-2.5 [@media(max-height:660px)]:py-1.5 text-base font-bold text-white transition-[translate,background-color] duration-200 ease-out hover:-translate-x-1.5 hover:bg-white/10 focus-visible:-translate-x-1.5 focus-visible:bg-white/10"
             >
               <span className="transition-colors duration-200 group-hover:text-[#DC003B] group-focus-visible:text-[#DC003B]">
                 Contact Us
