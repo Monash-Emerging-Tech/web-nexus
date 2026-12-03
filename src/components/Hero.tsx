@@ -32,7 +32,7 @@ const OurWorkButton = () => {
 
 // Compact "menu preview" for phones, tablets and narrow desktops (the side
 // panel in Navbar/MenuPreview.tsx takes over above its breakpoint, see
-// .menu-preview-compact in globals.css): the four sections as a 2x2 grid
+// .menu-preview-compact in globals.css): the sections as a two-column grid
 // under the hero buttons, left out on short screens while the event banner
 // is up. It fades out once the hero scrolls (html[data-hero-at-top], kept by
 // ScrollProgressBridge) and back in at the top; the MENU button is the way
@@ -60,7 +60,7 @@ const SectionsPreview = () => {
     >
       <ul className="grid grid-cols-2 gap-2">
         {SECTIONS.map((section) => (
-          <li key={section.href}>
+          <li key={section.href} className="last:odd:col-span-2">
             <Link
               href={section.href}
               data-ccursor
