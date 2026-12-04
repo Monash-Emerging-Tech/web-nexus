@@ -11,14 +11,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { FEATURED, PROJECTS, type ShowcaseProject } from "./data";
+import { FEATURED, HIDDEN, PROJECTS, type ShowcaseProject } from "./data";
 import { mountShowcase } from "./engine";
 import "./showcase.css";
 
 const featured: ShowcaseProject[] = FEATURED.map((id) => PROJECTS.find((p) => p.id === id)).filter(
   (p): p is ShowcaseProject => Boolean(p),
 );
-const others = PROJECTS.filter((p) => !FEATURED.includes(p.id));
+const others = PROJECTS.filter((p) => !FEATURED.includes(p.id) && !HIDDEN.includes(p.id));
 
 const Arrow = () => (
   <svg className="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" aria-hidden="true">

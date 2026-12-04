@@ -167,7 +167,7 @@ interface NavPage {
 
 const NAV_PAGES: NavPage[] = [
   { route: "/about-us", label: "ABOUT US", image: "/img/Nav-About-Temp.JPG" },
-  { route: "/portfolios", label: "PORTFOLIO", image: "/img/Nav-Projects.png" },
+  { route: "/portfolios", label: "PROJECTS", image: "/img/Nav-Projects.png" },
   { route: "/outreach", label: "OUTREACH", image: "/img/Nav-Events.JPG" },
   {
     route: "/collaborators",

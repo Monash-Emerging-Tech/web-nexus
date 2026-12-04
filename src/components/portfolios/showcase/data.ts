@@ -14,7 +14,8 @@
 //              Each .mp4 needs a same-name .jpg poster frame next to it.
 //
 // FEATURED sets which projects get a full page, in order. Every other project
-// appears in the "More projects" strip at the bottom.
+// appears in the "More projects" strip at the bottom, except those in HIDDEN,
+// which are not shown anywhere.
 
 export type GalleryItem = [src: string, caption: string, ratio: number, mode?: "player"];
 
@@ -38,7 +39,9 @@ export interface ShowcaseProject {
   gallery?: GalleryItem[];
 }
 
-export const FEATURED = ["globes", "badhi", "campus", "brainxr", "peptrac", "platypus", "wastewater"];
+export const FEATURED = ["globes", "badhi", "campus", "brainxr", "peptrac", "platypus"];
+
+export const HIDDEN = ["wastewater"];
 
 export const PROJECTS: ShowcaseProject[] = [
   {
