@@ -202,19 +202,18 @@ export const PROJECTS: ShowcaseProject[] = [
   {
     "id": "campus",
     "t": "CampusGuessr",
-    "platform": "Web · Unity WebGL",
-    "pitch": "A GeoGuessr-style game that teaches new students their way around Monash.",
+    "platform": "Web · VR",
+    "pitch": "An immersive web and VR game that places you in 360° locations across Monash campuses and scores how accurately you can pin where you are on the map.",
     "lead": "Zaina Rehman",
     "team": [
       "Zaina Rehman — project lead",
-      "Rohan Shetty — MNET team lead",
-      "Mashael Ahmed — VR setup",
-      "Ivan Li — code clean-up",
-      "Munkhjin Byambasuren",
-      "Joshua Wong"
+      "Mashael Ahmed",
+      "Ivan Li",
+      "Rohan Shetty",
+      "Nathan"
     ],
-    "partner": "Monash College Student Engagement",
-    "problem": "Monash campuses are big and many buildings have several floors, so new students can struggle to find their way around.",
+    "partner": "Monash College",
+    "problem": "CampusGuessr lets Monash students from all over the world explore the Australian campuses virtually. It helps new students get familiar with their campus, and it’s a fun way to test how well you know yours.",
     "built": [
       "Drop into a 360° photo taken somewhere on a Monash campus",
       "Pin the building, floor and exact spot on an interactive MazeMap floor plan",
@@ -240,22 +239,57 @@ export const PROJECTS: ShowcaseProject[] = [
     "nextLabel": "What’s next",
     "next": "Clayton and Docklands (Monash College) are done on the web. Next up: the Caulfield campus and VR, with team names on the leaderboard already in testing.",
     "links": [],
-    "img": "/portfolio/campus.jpg",
+    "img": "/portfolio/campus.webp",
     "gallery": [
       [
+        "/portfolio/g/campus-stall.jpg",
+        "Playing the Monash College map at our stall.",
+        0.667
+      ],
+      [
         "/portfolio/g/campus-gameplay.png",
-        "Mid-round: pinning your spot on the campus map",
+        "Mid-round: pinning your spot on the campus map.",
         2.174
       ],
       [
-        "/portfolio/g/campus-dockland.png",
-        "Showcasing the Docklands map on the big screen",
+        "/portfolio/g/campus-clayton-vr.jpg",
+        "Presenting the Clayton campus in VR.",
+        1.5
+      ],
+      [
+        "/portfolio/g/campus-quest.jpg",
+        "Trying CampusGuessr on a Meta Quest 3.",
+        1.5
+      ],
+      [
+        "/portfolio/g/campus-college-map.jpg",
+        "Presenting the Monash College map on the big screen.",
         1.5
       ],
       [
         "/portfolio/g/campus-unity.png",
-        "The Monash College menu scene in Unity",
+        "The Monash College menu scene in Unity.",
         1.648
+      ]
+    ],
+    "tools": [
+      [
+        "Software",
+        "Unity · Maya · Blender · Visual Studio Code · Cloudflare · OpenXR · GitHub"
+      ],
+      [
+        "Hardware",
+        "Insta360 Titan · Meta Quest 3"
+      ]
+    ],
+    "showcase": [
+      [
+        "PAX Aus 2026",
+        "9–11 October 2026 · Monash IT Student Teams stall, Melbourne Convention and Exhibition Centre"
+      ],
+      [
+        "Monash College 3D Blast",
+        "Monash College"
       ]
     ]
   },
