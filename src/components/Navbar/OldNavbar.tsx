@@ -10,9 +10,13 @@ import { getSection, SECTIONS } from "@/lib/sections";
 import { EventBanner } from "./EventBanner";
 import MenuPreview from "./MenuPreview";
 
+// The menu button reads as a terminal prompt: "> EXPLORE_" / "> CLOSE_".
+const MENU_LABEL = "EXPLORE";
+const CLOSE_LABEL = "CLOSE";
+
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [menuLabel, setMenuLabel] = useState("MENU");
+  const [menuLabel, setMenuLabel] = useState(MENU_LABEL);
   const [scrolled, setScrolled] = useState(false);
   const runScramble = useScrambleText();
   const pathname = usePathname();
@@ -61,8 +65,8 @@ export function Navbar() {
     }
 
     animateMenuText(
-      isMenuVisible ? "CLOSE" : "MENU",
-      isMenuVisible ? "MENU" : "CLOSE",
+      isMenuVisible ? CLOSE_LABEL : MENU_LABEL,
+      isMenuVisible ? MENU_LABEL : CLOSE_LABEL,
     );
 
     setMenuOpen((state) => !state);
@@ -73,7 +77,7 @@ export function Navbar() {
       return;
     }
 
-    animateMenuText("CLOSE", "MENU");
+    animateMenuText(CLOSE_LABEL, MENU_LABEL);
     setMenuOpen(false);
   };
 
@@ -135,7 +139,7 @@ export function Navbar() {
           <a
             data-ccursor
             href={homeContent.nav.contactHref}
-            className="font-offbit-101 my-auto hidden flex-row items-center place-content-center rounded-md bg-[#DC003B] p-2 px-3 text-sm tracking-wide text-white transition-all duration-500 [transition-timing-function:cubic-bezier(0,-0.03,0,1)] md:hover:-translate-y-0.5 lg:flex"
+            className="font-offbit-101 subpixel-antialiased my-auto hidden h-9 w-28 flex-row items-center place-content-center rounded-md bg-[#DC003B] px-3 text-sm tracking-wide whitespace-nowrap text-white transition-all duration-500 [transition-timing-function:cubic-bezier(0,-0.03,0,1)] md:hover:-translate-y-0.5 lg:flex"
           >
             <span>CONTACT US</span>
           </a>
@@ -158,24 +162,14 @@ export function Navbar() {
             onClick={handleMenuToggle}
             aria-expanded={menuOpen}
             aria-controls="mobileMenu"
-            className="font-offbit-101 flex h-8 w-20 items-center place-content-center rounded-md bg-[#040dc1] p-2 px-3 text-sm text-white transition-all duration-500 [transition-timing-function:cubic-bezier(0,-0.03,0,1)] md:hover:-translate-y-0.5"
+            className="font-offbit-101 subpixel-antialiased my-auto flex h-9 w-28 items-center place-content-center rounded-md bg-[#040dc1] px-3 text-sm text-white transition-all duration-500 [transition-timing-function:cubic-bezier(0,-0.03,0,1)] md:hover:-translate-y-0.5"
           >
+            <span className="mr-1.5" aria-hidden="true">
+              &gt;
+            </span>
             <span className="whitespace-pre">{menuLabel}</span>
-
-            <span className="flex">
-              <svg
-                width="15"
-                height="15"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <circle
-                  className="m-auto -translate-y-0.5"
-                  cx="10"
-                  cy="10"
-                  r="2"
-                  fill="white"
-                />
-              </svg>
+            <span className="nav-caret" aria-hidden="true">
+              _
             </span>
           </button>
         </div>
@@ -222,7 +216,7 @@ export function Navbar() {
               </span>
             );
 
-            const itemClass = `font-offbit-bold flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-center text-[1.05rem] transition-all duration-200 hover:bg-white/[0.08] hover:text-[#DC003B] ${
+            const itemClass = `font-offbit font-bold flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-center text-[1.05rem] transition-all duration-200 hover:bg-white/[0.08] hover:text-[#DC003B] ${
               isCurrent ? "text-[#DC003B]" : "text-white"
             }`;
 
@@ -268,7 +262,7 @@ export function Navbar() {
             href={homeContent.nav.contactHref}
             data-ccursor
             onClick={handleOverlayClose}
-            className="font-offbit-bold flex min-h-[58px] w-full items-center justify-center gap-3 rounded-lg px-3 py-2 text-base text-white transition-all duration-200 hover:bg-white/[0.08] hover:text-[#DC003B]"
+            className="font-offbit font-bold flex min-h-[46px] w-full items-center justify-center gap-3 rounded-lg px-3 py-1.5 text-[1.05rem] text-white transition-all duration-200 hover:bg-white/[0.08] hover:text-[#DC003B]"
           >
             <span>Contact Us</span>
 

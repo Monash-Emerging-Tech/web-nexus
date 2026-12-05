@@ -277,7 +277,7 @@ const NavbarContent = () => {
             </div>
           </Link>
 
-          {/* PORTFOLIO */}
+          {/* PROJECTS */}
           <Link
             href="/portfolios"
             onClick={closeNav}
@@ -299,7 +299,7 @@ const NavbarContent = () => {
               />
               <div className="[grid-area:1/1] flex items-center justify-center pointer-events-none z-10 brightness-100">
                 <span className="text-white text-2xl pointer-events-none uppercase tracking-widest text-shadow-md">
-                  PORTFOLIO
+                  PROJECTS
                 </span>
               </div>
             </div>

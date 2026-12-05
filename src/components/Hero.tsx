@@ -32,7 +32,7 @@ const OurWorkButton = () => {
 
 // Compact "menu preview" for phones, tablets and narrow desktops (the side
 // panel in Navbar/MenuPreview.tsx takes over above its breakpoint, see
-// .menu-preview-compact in globals.css): the four sections as a 2x2 grid
+// .menu-preview-compact in globals.css): the sections as a two-column grid
 // under the hero buttons, left out on short screens while the event banner
 // is up. It fades out once the hero scrolls (html[data-hero-at-top], kept by
 // ScrollProgressBridge) and back in at the top; the MENU button is the way
@@ -60,7 +60,7 @@ const SectionsPreview = () => {
     >
       <ul className="grid grid-cols-2 gap-2">
         {SECTIONS.map((section) => (
-          <li key={section.href}>
+          <li key={section.href} className="last:odd:col-span-2">
             <Link
               href={section.href}
               data-ccursor
@@ -245,9 +245,11 @@ const Hero: React.FC<HeroProps> = ({ flashbackUrls = [], upcomingEvent = null })
               </h2>
               <div className={`flex items-center justify-center md:justify-start mt-0.5 ${isGlitching ? "glitch-soft" : ""}`}>
                 <p className="font-offbit md:text-xl text-xs tracking-wide">
-                  {typedText}
+                  {/* Zero-width space keeps the line's height while the text is empty,
+                      so the hero doesn't jump between words. */}
+                  {typedText || "​"}
                 </p>
-                <span className="ml-1 w-1.5 h-0.5 bg-white animate-pulse" />
+                <span className="hero-caret ml-1 h-3.5 w-2 bg-white md:h-5 md:w-3" aria-hidden="true" />
               </div>
               <div className="w-full flex flex-row items-center gap-4 justify-center md:justify-start mt-3">
                 <OurWorkButton />

@@ -77,6 +77,21 @@ interface MemberWithPhoto extends Member {
   photo: string;
 }
 
+// Shown for members with no photo. Drop an image named member-placeholder
+// (.png, .jpg, .jpeg, .webp or .svg) into public/img/ to replace the grey
+// placeholder.
+const PLACEHOLDER_NAME = "member-placeholder";
+const PLACEHOLDER_EXTS = ["png", "jpg", "jpeg", "webp", "svg"];
+const REMOTE_PLACEHOLDER = "https://placehold.co/150x150.png";
+
+const getPlaceholderPhoto = (): string => {
+  const dir = path.join(process.cwd(), "public", "img");
+  const ext = PLACEHOLDER_EXTS.find((e) =>
+    fs.existsSync(path.join(dir, `${PLACEHOLDER_NAME}.${e}`)),
+  );
+  return ext ? `/img/${PLACEHOLDER_NAME}.${ext}` : REMOTE_PLACEHOLDER;
+};
+
 // Read the local member-photo directory once per render instead of one
 // existsSync call per member.
 const getLocalMemberPhotos = (): Set<string> => {
@@ -91,6 +106,7 @@ const getLocalMemberPhotos = (): Set<string> => {
 const resolveMemberPhoto = (
   member: Member,
   localPhotos: Set<string>,
+  placeholder: string,
 ): MemberWithPhoto => {
   let photo = member.icon;
 
@@ -103,7 +119,7 @@ const resolveMemberPhoto = (
     photo.length <= 2 ||
     (!photo.startsWith("http") && !photo.startsWith("/"))
   ) {
-    photo = "https://placehold.co/150x150.png";
+    photo = placeholder;
   }
   return {
     ...member,
@@ -211,7 +227,8 @@ export default async function AboutUsPage() {
   const rawAdvisors = rawAdvisorsRaw.filter(filterPlatypus);
 
   const localPhotos = getLocalMemberPhotos();
-  const withPhoto = (m: Member) => resolveMemberPhoto(m, localPhotos);
+  const placeholder = getPlaceholderPhoto();
+  const withPhoto = (m: Member) => resolveMemberPhoto(m, localPhotos, placeholder);
 
   const leads = sortedLeads.map(withPhoto);
   const marketingMembers = rawMarketing.map(withPhoto);

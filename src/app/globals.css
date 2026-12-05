@@ -259,6 +259,23 @@ Codepen for the effect: https://codepen.io/jh3y/pen/jOXgxaj
     }
   }
 
+  /* Blinking caret at the end of the navbar's "> EXPLORE_" menu button. */
+  .nav-caret {
+    animation: nav-caret-blink 1.1s steps(1, end) infinite;
+  }
+
+  @keyframes nav-caret-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-caret {
+      animation: none;
+    }
+  }
+
   .mobile-menu-panel {
     display: flex;
     width: 100%;
@@ -380,6 +397,23 @@ Codepen for the effect: https://codepen.io/jh3y/pen/jOXgxaj
 
 .cube-label:hover .cube-label-text {
   animation: soft-glitch 0.3s steps(2, end) 1;
+}
+
+/* Blinking block cursor after the hero's typing line (Hero.tsx). */
+.hero-caret {
+  animation: hero-caret-blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes hero-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-caret {
+    animation: none;
+  }
 }
 
 /* Hide native scrollbars (legacy-site port) — the ScrollIndicator pill is the

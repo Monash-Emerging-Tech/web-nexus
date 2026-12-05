@@ -19,7 +19,7 @@ interface ContourMapProps {
 const NAV_ROUTES: Record<string, string> = {
   "ABOUT US": "/about-us",
   "OUTREACH": "/outreach",
-  "PORTFOLIO": "/portfolios",
+  "PROJECTS": "/portfolios",
   "COLLABORATORS": "/collaborators",
 };
 
@@ -147,7 +147,7 @@ const ContourMap: React.FC<ContourMapProps> = ({ children, flashbackUrls = [] })
               diagX = 63;
               diagY = -267;
               shelf = 45;
-            } else if (label.text === "PORTFOLIO") {
+            } else if (label.text === "PROJECTS") {
               diagX = 100;
               diagY = -205;
               shelf = 40;

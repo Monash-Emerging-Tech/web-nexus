@@ -28,7 +28,7 @@ export const homeContent: HomeContent = {
             blurb: "Events and workshops",
           },
           {
-            label: "Portfolio",
+            label: "Projects",
             href: "/portfolios",
             blurb: "What we build",
           },
