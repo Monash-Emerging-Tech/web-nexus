@@ -73,7 +73,7 @@ type Tier = {
   pitch: string;
   /** Minimum contribution per year, e.g. "$1,000+". */
   price: string;
-  /** Line under the price; defaults to "minimum per year". */
+  /** Line under the price; defaults to "AUD, minimum per year". */
   priceNote?: string;
   perks: string[];
 };
@@ -305,8 +305,8 @@ export default function SponsorPage() {
       <section id="tiers" className="scroll-mt-32 px-8 md:px-16 py-12 md:py-24 bg-gradient-to-b from-[#0E0E0E] to-[#DC003B]/10 w-full">
         <div className="max-w-7xl mx-auto flex flex-col gap-12">
           <SectionHeading kicker="Packages" title="Sponsorship Tiers">
-            Every little bit counts. Each tier is a minimum contribution per year - if
-            you&apos;d like to give more, or give in-kind (hardware, software licences,
+            Every little bit counts. Each tier is a minimum contribution per year, in
+            Australian dollars (AUD) - if you&apos;d like to give more, or give in-kind (hardware, software licences,
             mentoring), talk to us and we&apos;ll build a package around it.
           </SectionHeading>
 
@@ -325,7 +325,7 @@ export default function SponsorPage() {
                 </div>
                 <div className="flex flex-col gap-1">
                   <p className="font-offbit-101 font-bold text-5xl whitespace-nowrap">{t.price}</p>
-                  <p className="font-exo2 text-white/45 text-sm">{t.priceNote ?? "minimum per year"}</p>
+                  <p className="font-exo2 text-white/45 text-sm">{t.priceNote ?? "AUD, minimum per year"}</p>
                 </div>
                 <ul className="flex flex-col gap-3 font-exo2 text-white/75 text-sm leading-relaxed">
                   {t.perks.map((p) => (
