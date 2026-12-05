@@ -48,7 +48,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: loaderGateScript }} />
       </head>
       <body
-        className={`${offbit.variable} ${offbit101.variable} ${offbitDot.variable} ${exo2.variable}antialiased w-full h-auto`}
+        className={`${offbit.variable} ${offbit101.variable} ${offbitDot.variable} ${exo2.variable} antialiased w-full h-auto`}
       >
         <NavbarProvider>
           <Loader />

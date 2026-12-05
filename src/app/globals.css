@@ -19,6 +19,7 @@
   --font-offbit: var(--font-offbit), sans-serif;
   --font-offbit-101: var(--font-offbit-101), sans-serif;
   --font-offbit-dot: var(--font-offbit-dot), sans-serif;
+  --font-exo2: var(--font-exo2), sans-serif;
 }
 
 @layer utilities {
@@ -273,6 +274,56 @@ Codepen for the effect: https://codepen.io/jh3y/pen/jOXgxaj
   @media (prefers-reduced-motion: reduce) {
     .nav-caret {
       animation: none;
+    }
+  }
+
+  /* Sponsor page "who we've connected with" strip (sponsor/PartnerCarousel.tsx).
+     The track holds the list twice and slides by half its width, so the loop
+     is seamless. Hover, focus or the Pause button stop it; with reduced motion
+     it is a still, scrollable row. */
+  .partner-carousel__viewport {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .partner-carousel__track {
+    display: flex;
+    width: max-content;
+    animation: partner-scroll var(--partner-duration, 48s) linear infinite;
+  }
+
+  .partner-carousel__track > li {
+    flex: none;
+    margin-right: 12px;
+  }
+
+  .partner-carousel:hover .partner-carousel__track,
+  .partner-carousel:focus-within .partner-carousel__track,
+  .partner-carousel[data-paused] .partner-carousel__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes partner-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .partner-carousel__viewport {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .partner-carousel__track {
+      animation: none;
+    }
+
+    .partner-carousel__copy,
+    .partner-carousel__toggle {
+      display: none;
     }
   }
 
@@ -544,5 +595,32 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Phone-only sideways swipe for card groups on the sponsor page: each card
+   takes most of the width and the next one peeks in. Unlayered so it beats
+   the Tailwind `grid` utility below md; md and up keep their grids. Bleeds
+   to the section's 2rem gutters and pads vertically so hover lifts and the
+   featured tier's glow aren't clipped. */
+@media (max-width: 767px) {
+  .mobile-swipe {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2rem;
+    margin: -1.5rem -2rem;
+    padding: 1.5rem 2rem;
+    scrollbar-width: none;
+  }
+
+  .mobile-swipe::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-swipe > * {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
   }
 }

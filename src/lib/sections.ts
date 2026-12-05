@@ -1,6 +1,6 @@
 import { homeContent } from "@/content/home";
 
-// The four site sections, derived from the MENU links in homeContent.nav so
+// The site sections, derived from the MENU links in homeContent.nav so
 // the menu, the navbar "you are here" label, the page transition and the tab
 // titles all share one source of names and routes.
 
