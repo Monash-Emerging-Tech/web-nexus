@@ -16,7 +16,7 @@ export default function ProjectInfo({ sections }: ProjectInfoProps) {
             {section.title}
           </h2>
 
-          <ul className="space-y-0.5 font-[family:var(--font-exo2)] text-[14px] leading-[18px] text-white">
+          <ul className="space-y-0.5 font-exo2 text-[14px] leading-[18px] text-white">
             {section.items.map((item, index) => (
               <li key={`${section.title}-${item}-${index}`}>{item}</li>
             ))}

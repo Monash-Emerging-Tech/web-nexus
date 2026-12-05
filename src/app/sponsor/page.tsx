@@ -1,10 +1,12 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 // Sponsor pitch page - a standalone page to send to prospective sponsors.
 // Figures come from the 2024/2025 End of Year Reports and the 2025 prospectus
-// (see docs/MNET.md). Tier names, prices and benefits are MOCKUP PLACEHOLDERS -
-// confirm with Operations before this ships.
+// (see docs/MNET.md). Tier prices and benefits come from Operations' sponsorship
+// tiers sheet; the tier names are placeholders. The funding split is left off
+// the page until Operations confirms real figures.
 
 const CONTACT = "mailto:mnet@monash.edu?subject=Sponsorship%20enquiry";
 const DONATE = "https://alumni-friends.monash.edu/s/itstudentteams";
@@ -47,96 +49,96 @@ const highlights = [
   {
     title: "Globes App",
     meta: "Apple Vision Pro · with Stanford University",
-    image: "/img/facilities/embodied-visualisation-lab.jpg",
+    image: "/portfolio/globes.jpg",
     body: "Built with the Embodied Visualisation group and the David Rumsey Map Collection. Demoed to the Monash Chancellor and the Education Ministers of Australia and India, and shown at SXSW Sydney.",
   },
   {
     title: "Bali AVP",
     meta: "Digital heritage · Gaussian splatting",
-    image: "/img/About-Showcase-Temp.JPG",
+    image: "/portfolio/badhi.png",
     body: "Capturing Balinese temples as immersive digital heritage in partnership with the Indonesian government.",
   },
   {
     title: "Tech Futures & Outreach",
     meta: "Events · Workshops · High schools",
-    image: "/img/About-Team.JPG",
+    image: "/img/tech-futures-2026.jpg",
     body: "Flagship events, O-Week VR demos, 3D workshops and high-school programs that put headsets on thousands of students.",
   },
 ];
 
-const engaged = [
-  "Microsoft", "Telstra", "EY", "Capgemini", "HPE", "Blackmagic Design",
-  "Meta", "Databricks", "CrowdStrike", "Macquarie Bank", "ANSTO", "Altair",
-  "Engineers Australia", "Ventia", "360 Productions", "Moderna",
-];
-
 type Tier = {
   name: string;
-  price: string;
   accent: string;
   featured?: boolean;
   pitch: string;
+  /** Minimum contribution per year, e.g. "$1,000+". */
+  price: string;
+  /** Line under the price; defaults to "minimum per year". */
+  priceNote?: string;
   perks: string[];
 };
 
 const tiers: Tier[] = [
   {
-    name: "Explorer",
-    price: "$500",
-    accent: "#A0A0A8",
-    pitch: "Get on the radar.",
-    perks: [
-      "Logo on our website sponsors section",
-      "Thank-you post across our socials",
-      "Sponsor certificate & annual impact report",
-    ],
-  },
-  {
     name: "Pioneer",
-    price: "$1,500",
     accent: "#2F80ED",
-    pitch: "Show up where students are.",
+    pitch: "Get on the radar.",
+    price: "$1,000+",
     perks: [
-      "Everything in Explorer",
-      "Logo on event slides & banners",
-      "Share job & internship posts with members",
-      "Booth or table at one major event",
+      "Your branding on our website",
+      "Semesterly social media involvement",
+      "Sponsor invite to Industry Nights",
+      "Custom monthly sponsor newsletter",
     ],
   },
   {
     name: "Frontier",
-    price: "$3,000",
     accent: "#DC003B",
     featured: true,
-    pitch: "Partner on the work itself.",
+    pitch: "Show up where students are.",
+    price: "$2,500+",
     perks: [
-      "Everything in Pioneer",
-      "Logo on team merch & uniforms",
-      "Co-branded workshop or tech talk",
-      "Access to member CV book",
-      "Dedicated feature post & case study",
+      "Your branding on our website",
+      "Brand advertising on MNET merchandise",
+      "Custom social media content to our 8,000+ online student following on all platforms",
+      "Sponsor invite to Industry Nights",
+      "Custom monthly sponsor newsletter",
     ],
   },
   {
     name: "Nexus",
-    price: "$5,000+",
     accent: "#7B2FF7",
-    pitch: "Shape what we build next.",
+    pitch: "Put your name on an MNET event.",
+    price: "$5,000+",
     perks: [
-      "Everything in Frontier",
-      "Naming rights on a flagship event or project",
-      "Sponsored project brief built by our team",
-      "Speaking slot at Tech Futures",
-      "Priority recruitment sessions",
+      "Your branding on our website",
+      "Exclusive MNET event synonymously integrated with your name and branding",
+      "Brand advertising on MNET merchandise and team uniforms",
+      "Custom social media content to our 8,000+ online student following on all platforms",
+      "Sponsor invite to Industry Nights",
+      "Custom monthly sponsor newsletter",
+    ],
+  },
+  {
+    name: "Custom",
+    accent: "#2ECC71",
+    pitch: "Build something with us.",
+    price: "Let's talk",
+    priceNote: "any amount, cash or in-kind",
+    perks: [
+      "Your branding on our website",
+      "A package shaped around what you want to get out of it",
+      "Give more than a tier, or in-kind (hardware, software licences, mentoring)",
+      "Mix and match benefits, or sponsor a project or event",
     ],
   },
 ];
 
 const funding = [
-  { label: "XR & compute hardware", pct: 40, color: "#DC003B" },
-  { label: "Events & workshops", pct: 25, color: "#2F80ED" },
-  { label: "Outreach & high-school programs", pct: 20, color: "#7B2FF7" },
-  { label: "Conferences & showcases", pct: 15, color: "#2ECC71" },
+  { label: "XR & compute hardware", color: "#DC003B" },
+  { label: "Events & workshops", color: "#2F80ED" },
+  { label: "Outreach & high-school programs", color: "#7B2FF7" },
+  { label: "Conferences & showcases", color: "#2ECC71" },
 ];
 
 const steps = [
@@ -146,7 +148,7 @@ const steps = [
   { title: "Build together", body: "We onboard you, deliver your benefits and send you an impact report at year's end." },
 ];
 
-function SectionHeading({ kicker, title, children }: { kicker: string; title: string; children?: React.ReactNode }) {
+function SectionHeading({ kicker, title, children }: { kicker: string; title: string; children?: React.ReactNode; }) {
   return (
     <div className="flex flex-col gap-4">
       <p className="font-offbit font-bold text-sm md:text-base tracking-[0.3em] text-[#DC003B] uppercase">
@@ -226,7 +228,7 @@ export default function SponsorPage() {
           {stats.map((s) => (
             <div key={s.label} className="bg-[#121216] p-6 md:p-10 flex flex-col gap-2">
               <p className="font-offbit-101 font-bold text-4xl md:text-6xl text-white">{s.value}</p>
-              <p className="font-sans text-sm md:text-base text-white/55 leading-snug">{s.label}</p>
+              <p className="font-exo2 text-sm md:text-base text-white/55 leading-snug">{s.label}</p>
             </div>
           ))}
         </div>
@@ -240,7 +242,7 @@ export default function SponsorPage() {
             researchers and projects shaping immersive technology at Monash.
           </SectionHeading>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="mobile-swipe grid grid-cols-1 md:grid-cols-2 gap-6">
             {reasons.map((r) => (
               <div
                 key={r.title}
@@ -252,7 +254,7 @@ export default function SponsorPage() {
                   </h3>
                   <span className="font-offbit-dot text-2xl text-white/20">{r.tag}</span>
                 </div>
-                <p className="font-sans text-white/70 text-base md:text-lg leading-relaxed">{r.body}</p>
+                <p className="font-exo2 text-white/70 text-base md:text-lg leading-relaxed">{r.body}</p>
                 <div
                   className="absolute bottom-0 left-8 right-8 h-[2px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"
                   style={{ backgroundColor: r.accent }}
@@ -271,7 +273,7 @@ export default function SponsorPage() {
             this is the work your support powers.
           </SectionHeading>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="mobile-swipe grid grid-cols-1 md:grid-cols-3 gap-8">
             {highlights.map((h) => (
               <div
                 key={h.title}
@@ -284,28 +286,18 @@ export default function SponsorPage() {
                 <div className="flex flex-col p-8 gap-3">
                   <p className="font-offbit font-bold text-xs tracking-[0.2em] uppercase text-[#DC003B]">{h.meta}</p>
                   <h3 className="text-2xl font-offbit font-bold text-white">{h.title}</h3>
-                  <p className="text-white/65 text-base leading-relaxed font-sans">{h.body}</p>
+                  <p className="text-white/65 text-base leading-relaxed font-exo2">{h.body}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Industry engaged */}
-          <div className="flex flex-col gap-6 pt-8">
-            <p className="font-offbit font-bold text-white/50 tracking-[0.2em] uppercase text-sm">
-              Industry we&apos;ve engaged with in 2025
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {engaged.map((name) => (
-                <span
-                  key={name}
-                  className="font-offbit font-bold text-lg md:text-xl text-white/80 border border-white/15 rounded-full px-5 py-2 bg-white/[0.02] hover:border-[#DC003B]/60 hover:text-white transition-colors"
-                >
-                  {name}
-                </span>
-              ))}
-            </div>
-          </div>
+          <Link
+            href="/portfolios"
+            className="self-center font-offbit font-bold text-white border-2 border-white/40 hover:border-[#DC003B] hover:text-[#DC003B] transition-colors duration-300 px-10 py-4 rounded-xl text-lg"
+          >
+            SEE ALL OUR PROJECTS <span aria-hidden="true">&rarr;</span>
+          </Link>
         </div>
       </section>
 
@@ -313,34 +305,29 @@ export default function SponsorPage() {
       <section id="tiers" className="scroll-mt-32 px-8 md:px-16 py-12 md:py-24 bg-gradient-to-b from-[#0E0E0E] to-[#DC003B]/10 w-full">
         <div className="max-w-7xl mx-auto flex flex-col gap-12">
           <SectionHeading kicker="Packages" title="Sponsorship Tiers">
-            Annual packages to suit any budget. Prefer something custom, or want to give
-            in-kind (hardware, software licences, mentoring)? We&apos;ll build it with you.
+            Every little bit counts. Each tier is a minimum contribution per year - if
+            you&apos;d like to give more, or give in-kind (hardware, software licences,
+            mentoring), talk to us and we&apos;ll build a package around it.
           </SectionHeading>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          <div className="mobile-swipe grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
             {tiers.map((t) => (
               <div
                 key={t.name}
-                className={`relative flex flex-col gap-6 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 ${
-                  t.featured ? "border-4 border-[#DC003B] bg-black shadow-[0_0_60px_-15px_#DC003B]" : "border border-white/15 bg-[#1A1A1E]"
-                }`}
+                className={`relative flex flex-col gap-6 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 ${t.featured ? "border-4 border-[#DC003B] bg-black shadow-[0_0_60px_-15px_#DC003B]" : "border border-white/15 bg-[#1A1A1E]"
+                  }`}
               >
-                {t.featured && (
-                  <span className="absolute -top-4 left-8 bg-[#DC003B] text-white font-offbit font-bold text-xs tracking-[0.2em] px-3 py-1 rounded-full">
-                    MOST POPULAR
-                  </span>
-                )}
                 <div className="flex flex-col gap-2">
                   <h3 className="font-offbit-dot font-bold text-3xl uppercase" style={{ color: t.accent }}>
                     {t.name}
                   </h3>
-                  <p className="font-sans text-white/55 text-sm">{t.pitch}</p>
+                  <p className="font-exo2 text-white/55 text-sm">{t.pitch}</p>
                 </div>
-                <p className="font-offbit-101 font-bold text-5xl">
-                  {t.price}
-                  <span className="font-sans font-normal text-base text-white/40"> / yr</span>
-                </p>
-                <ul className="flex flex-col gap-3 font-sans text-white/75 text-sm leading-relaxed">
+                <div className="flex flex-col gap-1">
+                  <p className="font-offbit-101 font-bold text-5xl whitespace-nowrap">{t.price}</p>
+                  <p className="font-exo2 text-white/45 text-sm">{t.priceNote ?? "minimum per year"}</p>
+                </div>
+                <ul className="flex flex-col gap-3 font-exo2 text-white/75 text-sm leading-relaxed">
                   {t.perks.map((p) => (
                     <li key={p} className="flex gap-3">
                       <span className="mt-[0.45em] h-2 w-2 shrink-0 rotate-45" style={{ backgroundColor: t.accent }} />
@@ -350,13 +337,12 @@ export default function SponsorPage() {
                 </ul>
                 <a
                   href={`mailto:mnet@monash.edu?subject=${encodeURIComponent(`${t.name} sponsorship enquiry`)}`}
-                  className={`mt-auto text-center font-offbit font-bold px-6 py-3 rounded-xl transition-colors duration-300 ${
-                    t.featured
-                      ? "bg-[#DB003B] hover:bg-[#b00030] text-white"
-                      : "border-2 border-white/30 hover:border-[#DC003B] hover:text-[#DC003B] text-white"
-                  }`}
+                  className={`mt-auto text-center font-offbit font-bold px-6 py-3 rounded-xl transition-colors duration-300 ${t.featured
+                    ? "bg-[#DB003B] hover:bg-[#b00030] text-white"
+                    : "border-2 border-white/30 hover:border-[#DC003B] hover:text-[#DC003B] text-white"
+                    }`}
                 >
-                  ENQUIRE
+                  ENQUIRE NOW
                 </a>
               </div>
             ))}
@@ -371,19 +357,14 @@ export default function SponsorPage() {
             <SectionHeading kicker="Transparency" title="Where It Goes">
               Every dollar is reported to Monash through our End of Year Report.
             </SectionHeading>
-            <div className="flex h-4 w-full overflow-hidden rounded-full">
-              {funding.map((f) => (
-                <div key={f.label} style={{ width: `${f.pct}%`, backgroundColor: f.color }} />
-              ))}
-            </div>
             <ul className="flex flex-col gap-4">
               {funding.map((f) => (
-                <li key={f.label} className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="flex items-center gap-3 font-offbit font-bold text-lg md:text-xl">
-                    <span className="h-3 w-3 rounded-sm" style={{ backgroundColor: f.color }} />
-                    {f.label}
-                  </span>
-                  <span className="font-offbit-101 font-bold text-2xl text-white/80">{f.pct}%</span>
+                <li
+                  key={f.label}
+                  className="flex items-center gap-3 border-b border-white/10 pb-4 font-offbit font-bold text-lg md:text-xl"
+                >
+                  <span className="h-3 w-3 rounded-sm" style={{ backgroundColor: f.color }} />
+                  {f.label}
                 </li>
               ))}
             </ul>
@@ -402,7 +383,7 @@ export default function SponsorPage() {
                   </span>
                   <div className="flex flex-col gap-1 pt-1">
                     <h3 className="font-offbit font-bold text-2xl">{s.title}</h3>
-                    <p className="font-sans text-white/65 leading-relaxed">{s.body}</p>
+                    <p className="font-exo2 text-white/65 leading-relaxed">{s.body}</p>
                   </div>
                 </li>
               ))}
@@ -418,7 +399,7 @@ export default function SponsorPage() {
             <h2 className="text-4xl md:text-7xl font-offbit-101 font-bold uppercase tracking-wide">
               Build the Future <br className="hidden md:block" /> with Us
             </h2>
-            <p className="text-white/75 text-lg md:text-xl font-sans max-w-2xl leading-relaxed">
+            <p className="text-white/75 text-lg md:text-xl font-exo2 max-w-2xl leading-relaxed">
               Let&apos;s talk about how MNET can help you reach talent, test ideas and make an
               impact. Our Operations team will get back to you within a week.
             </p>

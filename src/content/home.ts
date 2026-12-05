@@ -37,6 +37,11 @@ export const homeContent: HomeContent = {
             href: "/collaborators",
             blurb: "Partner with us",
           },
+          {
+            label: "Sponsor",
+            href: "/sponsor",
+            blurb: "Support our work",
+          },
         ],
       },
     ],

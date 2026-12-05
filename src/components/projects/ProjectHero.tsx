@@ -38,7 +38,7 @@ export default function ProjectHero({
             {title}
             </h1>
 
-            <p className="mt-5 font-[family:var(--font-exo2)] text-sm leading-7 text-white/70 md:mt-8 md:max-w-2xl md:text-base md:leading-8">
+            <p className="mt-5 font-exo2 text-sm leading-7 text-white/70 md:mt-8 md:max-w-2xl md:text-base md:leading-8">
             {description}
             </p>
 
