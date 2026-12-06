@@ -255,9 +255,9 @@ export const PROJECTS: ShowcaseProject[] = [
         2.174
       ],
       [
-        "/portfolio/g/campus-clayton-vr.jpg",
-        "Presenting the Clayton campus in VR.",
-        1.5
+        "/portfolio/g/campus-walkthrough.mp4",
+        "How a round works: pick a campus, make your guess, play five rounds.",
+        1.778
       ],
       [
         "/portfolio/g/campus-quest.jpg",
@@ -265,8 +265,8 @@ export const PROJECTS: ShowcaseProject[] = [
         1.5
       ],
       [
-        "/portfolio/g/campus-college-map.jpg",
-        "Presenting the Monash College map on the big screen.",
+        "/portfolio/g/campus-clayton-vr.jpg",
+        "Presenting the Clayton campus in VR.",
         1.5
       ],
       [
