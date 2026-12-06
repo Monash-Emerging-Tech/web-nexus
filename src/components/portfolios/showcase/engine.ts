@@ -165,7 +165,7 @@ export function mountShowcase(root: HTMLElement, layer: HTMLElement, P: Showcase
     await Promise.all([titleCard(i), wait(1000)]);
     if (!alive) return;
     render(i); black.style.display = "none";
-    detail.classList.add("open"); detail.setAttribute("aria-hidden", "false");
+    detail.classList.add("open"); detail.setAttribute("aria-hidden", "false"); fitHero();
     track.scrollLeft = 0; target = 0; over = 0;
     requestAnimationFrame(() => requestAnimationFrame(() => detail.classList.add("in")));
     track.focus({ preventScroll: true });
@@ -237,12 +237,25 @@ export function mountShowcase(root: HTMLElement, layer: HTMLElement, P: Showcase
   <div class="pan p-next" id="next" tabindex="0" role="link" aria-label="Next project: ${esc(n.t)}">
     <div class="media"><img src="${esc(n.img)}" alt="${esc(n.t)}"><span class="open-btn" aria-hidden="true">OPEN PROJECT →</span></div>${rollName(n.t)}
     <div class="enter"><div class="bar"><i id="enterbar"></i></div></div></div>`;
-    cams = [...track.querySelectorAll("figure.cam img,.p-next .media img")].map((el) => ({ el, box: el.parentElement, x: 0, y: 0, s: el.closest(".p-media") ? 0.25 : 1 }));
+    cams = [...track.querySelectorAll("figure.cam img,.p-next .media img")].map((el) => ({ el, box: el.parentElement, x: 0, y: 0, s: el.closest(".p-media") ? 0.25 : el.closest(".p-img") ? 0 : 1 }));
+    fitHero = () => fitCover(track.querySelector(".p-img img"));
+    const hero = track.querySelector(".p-img img");
+    if (hero.complete) fitHero(); else hero.addEventListener("load", fitHero, { once: true });
     const nx = $("#next");
     nx.addEventListener("click", () => { if (!dragged) goNext(); });
     nx.addEventListener("keydown", (e) => { if (e.key === "Enter") goNext(); });
     nx.addEventListener("pointerenter", () => rack(nx.querySelector("img")));
   }
+  /* the cover inside a project shows at its own size, only scaled down to fit the space */
+  let fitHero = () => {};
+  function fitCover(img) {
+    if (!img || !img.naturalWidth) return;
+    const pan = img.closest(".p-img"), H = pan.clientHeight, W = Math.min(innerWidth * 0.86, 1280);
+    if (!H) return; /* not laid out yet: sized again once the story is open */
+    const k = Math.min(1, H / img.naturalHeight, W / img.naturalWidth);
+    img.style.width = Math.round(img.naturalWidth * k) + "px"; img.style.height = Math.round(img.naturalHeight * k) + "px";
+  }
+  on(window, "resize", () => fitHero());
   function goNext() { if (busy) return; over = 0; open((cur + 1) % P.length, $("#next .media")); }
 
   /* smooth wheel -> sideways; at the end, extra scroll charges the dive into the next project */
@@ -266,7 +279,7 @@ export function mountShowcase(root: HTMLElement, layer: HTMLElement, P: Showcase
 
   /* deep link: /portfolios#brainxr opens straight to that project's story */
   const h = location.hash.slice(1), k = P.findIndex((p) => p.id === h);
-  if (k >= 0) { lock(true); page.classList.add("away"); render(k); detail.classList.add("open", "in"); detail.setAttribute("aria-hidden", "false"); }
+  if (k >= 0) { lock(true); page.classList.add("away"); render(k); detail.classList.add("open", "in"); detail.setAttribute("aria-hidden", "false"); fitHero(); }
 
   return () => {
     alive = false;

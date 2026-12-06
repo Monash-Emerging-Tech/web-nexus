@@ -702,14 +702,29 @@ export const PROJECTS: ShowcaseProject[] = [
     ],
     "gallery": [
       [
+        "/portfolio/g/globes-room.png",
+        "Browsing globes from the app’s library in your own room.",
+        1.777
+      ],
+      [
         "/portfolio/g/globes-stall.jpg",
         "The Globe Digitisation display at an MNET showcase stall.",
         0.992
       ],
       [
+        "/portfolio/g/globes-gallery.png",
+        "Two globes side by side, with options to animate through the collection.",
+        1.777
+      ],
+      [
         "/portfolio/g/globes-poster.jpg",
         "The Globes AVP poster on the MNET stand.",
         1.499
+      ],
+      [
+        "/portfolio/g/globes-celestial.png",
+        "A historic celestial globe in an outdoor scene.",
+        1.777
       ]
     ]
   },

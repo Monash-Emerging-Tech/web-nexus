@@ -192,3 +192,8 @@ html.pshow-locked,html.pshow-locked body{overflow:hidden}
 .pshow .p-next:hover .media img{scale:1.05}
 .pshow .p-next .open-btn{position:absolute;left:20px;bottom:20px;z-index:2;padding:12px 18px;border-radius:999px;background:var(--crimson);color:#fff;font-family:var(--head);font-size:14px;letter-spacing:.08em;box-shadow:0 8px 30px rgba(220,0,59,.35);transition:transform .5s var(--ease),background .3s}
 .pshow .p-next:hover .open-btn{transform:translateY(-3px);background:var(--crimson-t)}
+
+/* project cover at its own size (set in engine.ts), not cropped to a fixed frame */
+.pshow .p-img{width:auto;justify-content:center}
+.pshow .p-img figure.cam{height:auto;width:auto;flex:none}
+.pshow .p-img figure.cam img{position:relative;inset:auto;display:block;width:auto;height:auto;object-fit:contain}
