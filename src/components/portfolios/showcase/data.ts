@@ -661,16 +661,17 @@ export const PROJECTS: ShowcaseProject[] = [
     "id": "globes",
     "t": "Globes",
     "platform": "Apple Vision Pro",
-    "pitch": "Historic maps on globes you can hold, in augmented reality.",
+    "pitch": "An Apple Vision Pro app for visualising maps on globes in augmented reality, developed by Monash University and Stanford University.",
     "lead": "Boosung Jung · Jamie",
     "team": [
       "Boosung Jung — project lead; SharePlay",
       "Jamie — project lead"
     ],
-    "partner": "IA Labs · Monash University and Stanford University",
-    "problem": "Globes, an Apple Vision Pro app developed by Monash University and Stanford University, had a backlog of fixes and improvements to work through.",
+    "partner": "Embodied Visualisation group (EmVis) · Stanford University · IA Labs",
+    "problem": "Globes aims to revolutionise map visualisation by bringing AR and VR together.\n\nIn collaboration with Monash and Stanford University, the project harnesses the power of Apple Vision Pro to bring globes to life in stunning, interactive 3D. With a seamless blend of cutting-edge technology and immersive design, it turns traditional cartography into an engaging, hands-on experience.",
     "built": [
-      "Contributions to the Globes app for visualising maps on globes in AR",
+      "Historic maps projected onto a physical globe through Apple Vision Pro",
+      "Turn the real globe and the map turns with it in the headset",
       "A SharePlay feature, so people can explore globes together",
       "Fixes and improvements from IA Labs’ backlog"
     ],
@@ -683,7 +684,34 @@ export const PROJECTS: ShowcaseProject[] = [
         "https://apps.apple.com/au/app/globes/id6480082996"
       ]
     ],
-    "img": "/portfolio/globes.jpg"
+    "img": "/portfolio/globes.jpg",
+    "about": "One of MNET’s most exciting projects, the AVP Globes initiative is redefining how we experience maps through augmented reality.",
+    "tools": [
+      [
+        "Software",
+        "Xcode · SwiftUI"
+      ],
+      [
+        "Hardware",
+        "Apple Vision Pro"
+      ],
+      [
+        "Skills",
+        "Multithreading · Algorithms"
+      ]
+    ],
+    "gallery": [
+      [
+        "/portfolio/g/globes-stall.jpg",
+        "The Globe Digitisation display at an MNET showcase stall.",
+        0.992
+      ],
+      [
+        "/portfolio/g/globes-poster.jpg",
+        "The Globes AVP poster on the MNET stand.",
+        1.499
+      ]
+    ]
   },
   {
     "id": "wastewater",
