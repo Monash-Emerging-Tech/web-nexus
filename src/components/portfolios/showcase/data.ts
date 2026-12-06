@@ -2,7 +2,8 @@
 // To update a project, edit its entry below. Files live in public/portfolio/.
 //
 //   pitch      one line shown on the tile and at the top of the project
-//   problem    "Why it matters"
+//   about      optional paragraph under the pitch at the top of the project
+//   problem    "Why it matters" (a blank line between paragraphs starts a new one)
 //   built      "What we built" bullet points; module.items adds short extra lines under them
 //   next       "What's next" (nextLabel can rename it, e.g. "Outcome")
 //   tools      [[label, text], ...]          showcase  [[event, details], ...]
@@ -11,6 +12,7 @@
 //   gallery    [[file, one-line context, width/height, 'player'?], ...]
 //              pictures and clips are placed between the text sections, in order.
 //              .mp4 clips loop silently like a GIF; add 'player' for controls and sound.
+//              A YouTube video is written as 'youtube:VIDEO_ID' (the part after ?v= in its link).
 //              Each .mp4 needs a same-name .jpg poster frame next to it.
 //
 // FEATURED sets which projects get a full page, in order. Every other project
@@ -24,6 +26,7 @@ export interface ShowcaseProject {
   t: string;
   platform: string | null;
   pitch: string | null;
+  about?: string;
   lead: string | null;
   team: string[];
   partner: string | null;
@@ -358,17 +361,17 @@ export const PROJECTS: ShowcaseProject[] = [
     "id": "platypus",
     "t": "Platypus Forest",
     "platform": "VR · Unity · Meta Quest 3",
-    "pitch": "A cute VR walking simulator where players explore and interact with MNET’s platypus mascot, MEPO.",
-    "lead": "Krittapong (Pang) Tiankarot · Omar Salem · Malik",
+    "pitch": "Meet Australia’s most peculiar national pride.",
+    "lead": "Krittapong Tiankarot · Omar Salem · Abdullah Malik",
     "team": [
-      "Krittapong (Pang) Tiankarot — project lead",
       "Omar Salem — project lead",
-      "Malik — project lead",
+      "Krittapong Tiankarot — project lead",
       "Ji Wong",
-      "KD"
+      "Kalisha Munasinghe",
+      "Abdullah Malik — project lead"
     ],
     "partner": null,
-    "problem": "Platypus Forest turns MNET’s mascot, MEPO, into an approachable interactive demo for a general, non-technical audience. A short experience with playful interactions and MNET-related storytelling introduces visitors to MNET and its projects.",
+    "problem": "The project acts as an introduction, both for new members and for new audiences. People of all experience levels collaborate on it, from modelling and coding to music and more. Many MNET members learnt and experimented with Unity through their work on Platypus Forest, and it is still a great beginner-friendly project.\n\nFor audiences, Platypus Forest opens up the world of XR to anyone willing to jump in. It has proven a favourite at conventions such as PAX and has become a staple of MNET’s showcase floors.",
     "built": [
       "A walking-simulator forest to explore in VR",
       "Interactions with several platypi, MEPO included",
@@ -380,7 +383,7 @@ export const PROJECTS: ShowcaseProject[] = [
     "tools": [
       [
         "Software",
-        "Unity · GitHub"
+        "Unity · BandLab (music) · GitHub"
       ],
       [
         "Hardware",
@@ -406,14 +409,15 @@ export const PROJECTS: ShowcaseProject[] = [
     "img": "/portfolio/platypus.png",
     "gallery": [
       [
-        "/portfolio/g/platypus-signs.webp",
-        "Signposts along the boardwalk share facts about the platypus.",
-        3.393
+        "/portfolio/g/platypus-welcome.png",
+        "Welcome to Platypus Forest: the view from the start of the trail.",
+        2.256
       ],
       [
-        "/portfolio/g/platypus-island.webp",
-        "The sinkhole lake scene in Unity, from above and in-game.",
-        1.109
+        "youtube:omBucZG1hj0",
+        "Platypus Forest gameplay.",
+        1.778,
+        "player"
       ],
       [
         "/portfolio/g/platypus-model.webp",
@@ -426,6 +430,16 @@ export const PROJECTS: ShowcaseProject[] = [
         0.562
       ],
       [
+        "/portfolio/g/platypus-signs.webp",
+        "Signposts along the boardwalk share facts about the platypus.",
+        3.393
+      ],
+      [
+        "/portfolio/g/platypus-island.webp",
+        "The sinkhole lake scene in Unity, from above and in-game.",
+        1.109
+      ],
+      [
         "/portfolio/g/platypus-bridge.webp",
         "Building the boardwalk bridge in Unity.",
         1.47
@@ -434,13 +448,9 @@ export const PROJECTS: ShowcaseProject[] = [
         "/portfolio/g/platypus-pond.png",
         "The lake, with a platypus out for a swim.",
         1.09
-      ],
-      [
-        "/portfolio/g/platypus-reference.mp4",
-        "Real-world reference footage of rock and water.",
-        1.778
       ]
-    ]
+    ],
+    "about": "Platypus Forest is one of MNET’s most versatile and treasured projects. It started as a send-off gift to our first team lead: a cozy, friendly environment to explore and enjoy. Since then, it has taken on a life of its own."
   },
   {
     "id": "bikevr",

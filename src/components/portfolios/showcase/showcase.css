@@ -178,3 +178,9 @@ html.pshow-locked,html.pshow-locked body{overflow:hidden}
 /* tighter gap between the grid and the "More projects" strip */
 .pshow .grid{padding-bottom:clamp(120px,14vw,180px)}
 .pshow .more{padding-top:clamp(24px,3vw,48px)}
+
+/* YouTube embeds and multi-paragraph text */
+.pshow .p-media figure.yt{background:#000}
+.pshow .p-media figure.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pshow .p-col section p+p{margin-top:4px}
+.pshow .p-intro .about{margin:0;color:var(--muted);font-size:clamp(15px,1.1vw,17px);line-height:1.65}

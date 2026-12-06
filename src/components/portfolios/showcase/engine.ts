@@ -207,15 +207,16 @@ export function mountShowcase(root: HTMLElement, layer: HTMLElement, P: Showcase
     const extra = p.module && p.module.items ? `<dl class="more-info">${p.module.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "";
     const gal = p.gallery && p.gallery.length ? p.gallery : [];
     const poster = (src) => esc(src.replace(/\.mp4$/i, ".jpg"));
-    const media = (src, cap, mode) => /\.mp4$/i.test(src)
+    const yt = (src, cap) => `<iframe src="https://www.youtube-nocookie.com/embed/${esc(src.slice(8))}?rel=0&modestbranding=1&playsinline=1" title="${esc(cap)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
+    const media = (src, cap, mode) => /^youtube:/.test(src) ? yt(src, cap) : /\.mp4$/i.test(src)
       ? (mode === "player"
         ? `<video src="${esc(src)}" poster="${poster(src)}" controls playsinline preload="metadata" aria-label="${esc(cap)}"></video>`
         : `<video src="${esc(src)}" poster="${poster(src)}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(cap)}"></video>`)
       : `<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy">`;
-    const mpanel = ([src, cap, r, mode]) => `<div class="pan p-media${(r || 1.5) > 2.2 ? " wide" : ""}" style="--r:${r || 1.5}"><figure class="cam">${media(src, cap, mode)}</figure>${cap ? `<p class="ctx">${esc(cap)}</p>` : ""}</div>`;
+    const mpanel = ([src, cap, r, mode]) => `<div class="pan p-media${(r || 1.5) > 2.2 ? " wide" : ""}" style="--r:${r || 1.5}"><figure class="cam${/^youtube:/.test(src) ? " yt" : ""}">${media(src, cap, mode)}</figure>${cap ? `<p class="ctx">${esc(cap)}</p>` : ""}</div>`;
     const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "");
     const texts = [
-      p.problem && `<div class="pan p-col p-wide"><section><h3>Why it matters</h3><p>${esc(p.problem)}</p></section></div>`,
+      p.problem && `<div class="pan p-col p-wide"><section><h3>Why it matters</h3>${String(p.problem).split(/\n\s*\n/).map((t) => `<p>${esc(t)}</p>`).join("")}</section></div>`,
       (feats.length || extra) && `<div class="pan p-col p-wide"><section><h3>What we built</h3>${feats.length ? `<ul class="feats">${feats.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}${extra}</section></div>`,
       p.next && `<div class="pan p-col p-wide"><section><h3>${esc(p.nextLabel || "What’s next")}</h3><p>${esc(p.next)}</p></section></div>`,
       (p.tools || p.showcase) && `<div class="pan p-col">${p.tools ? `<section><h3>Tools</h3><dl class="meta">${p.tools.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>` : ""}${p.showcase ? `<section><h3>Showcased at</h3><ul class="feats">${p.showcase.map(([e, d]) => `<li><strong>${esc(e)}</strong><br><span class="sub">${esc(d)}</span></li>`).join("")}</ul></section>` : ""}</div>`,
@@ -226,6 +227,7 @@ export function mountShowcase(root: HTMLElement, layer: HTMLElement, P: Showcase
     track.innerHTML = `
   <div class="pan p-col p-intro"><h2>${esc(p.t.toUpperCase())}</h2>
     ${p.pitch ? `<p class="lead">${esc(p.pitch)}</p>` : ""}
+    ${p.about ? `<p class="about">${esc(p.about)}</p>` : ""}
     <dl class="meta">${row("Platform", p.platform)}${row("Lead", p.lead)}${row("Partners", p.partner)}</dl></div>
   <div class="pan p-img"><figure class="cam"><img src="${esc(p.img)}" alt="${esc(p.t)}"></figure></div>
   ${flow}
