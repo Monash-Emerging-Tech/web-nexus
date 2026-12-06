@@ -250,23 +250,18 @@ export const PROJECTS: ShowcaseProject[] = [
         0.667
       ],
       [
-        "/portfolio/g/campus-gameplay.png",
-        "Mid-round: pinning your spot on the campus map.",
-        2.174
-      ],
-      [
         "/portfolio/g/campus-walkthrough.mp4",
         "How a round works: pick a campus, make your guess, play five rounds.",
         1.778
       ],
       [
-        "/portfolio/g/campus-quest.jpg",
-        "Trying CampusGuessr on a Meta Quest 3.",
+        "/portfolio/g/campus-clayton-vr.jpg",
+        "Presenting the Clayton campus in VR.",
         1.5
       ],
       [
-        "/portfolio/g/campus-clayton-vr.jpg",
-        "Presenting the Clayton campus in VR.",
+        "/portfolio/g/campus-quest.jpg",
+        "Trying CampusGuessr on a Meta Quest 3.",
         1.5
       ],
       [
