@@ -184,3 +184,11 @@ html.pshow-locked,html.pshow-locked body{overflow:hidden}
 .pshow .p-media figure.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pshow .p-col section p+p{margin-top:4px}
 .pshow .p-intro .about{margin:0;color:var(--muted);font-size:clamp(15px,1.1vw,17px);line-height:1.65}
+
+/* next project: click the cover or keep scrolling */
+.pshow .p-next .media{cursor:pointer;outline:2px solid transparent;outline-offset:6px;transition:outline-color .4s var(--ease)}
+.pshow .p-next:hover .media,.pshow .p-next:focus-visible .media{outline-color:var(--crimson)}
+.pshow .p-next .media img{transition:scale .9s var(--ease)}
+.pshow .p-next:hover .media img{scale:1.05}
+.pshow .p-next .open-btn{position:absolute;left:20px;bottom:20px;z-index:2;padding:12px 18px;border-radius:999px;background:var(--crimson);color:#fff;font-family:var(--head);font-size:14px;letter-spacing:.08em;box-shadow:0 8px 30px rgba(220,0,59,.35);transition:transform .5s var(--ease),background .3s}
+.pshow .p-next:hover .open-btn{transform:translateY(-3px);background:var(--crimson-t)}
