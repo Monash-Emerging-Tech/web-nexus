@@ -779,8 +779,8 @@ export const PROJECTS: ShowcaseProject[] = [
   {
     "id": "badhi",
     "t": "BADHI",
-    "platform": "VR · AR",
-    "pitch": "Bali’s temples, texts and artefacts, digitised to explore in VR and AR.",
+    "platform": "Apple Vision Pro · VR · AR",
+    "pitch": "A joint Monash University and Indonesian initiative using emerging technologies like Gaussian splatting to digitally preserve, and reimagine access to, Balinese cultural heritage.",
     "lead": "Neharika Shimpiger",
     "team": [
       "Neharika Shimpiger — project lead",
@@ -789,12 +789,12 @@ export const PROJECTS: ShowcaseProject[] = [
       "David Lie",
       "Kenneth Law"
     ],
-    "partner": null,
+    "partner": "Embodied Visualisation group (EmVis) · BADHI",
     "problem": "Bali’s cultural heritage, from its temples to ancient texts and artefacts, needs preserving, and most people will never see it in person.",
     "built": [
-      "Digitised temples, ancient texts and artefacts",
-      "VR and AR experiences to explore them",
-      "A prototype dashboard for loading immersive 3D models"
+      "Detailed 3D models of Balinese temples, texts and artefacts, captured with Gaussian splatting",
+      "An Apple Vision Pro experience for exploring the temple architecture immersively",
+      "VR and AR experiences, plus a prototype dashboard for loading the 3D models"
     ],
     "module": null,
     "nextLabel": "What’s next",
@@ -822,7 +822,8 @@ export const PROJECTS: ShowcaseProject[] = [
         "A scanned temple, ready for Apple Vision Pro",
         1.822
       ]
-    ]
+    ],
+    "about": "An Apple Vision Pro experience lets you interact, up close and immersively, with detailed 3D models of Balinese temple architecture. The project was completed in collaboration with the Embodied Visualisation group (EmVis) and BADHI."
   },
   {
     "id": "fire",
