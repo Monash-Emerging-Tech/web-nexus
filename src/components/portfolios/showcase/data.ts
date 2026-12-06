@@ -808,6 +808,31 @@ export const PROJECTS: ShowcaseProject[] = [
     "img": "/portfolio/badhi.png",
     "gallery": [
       [
+        "/portfolio/g/badhi-stall.jpg",
+        "The Vision Pro experience on show at our stand",
+        1.778
+      ],
+      [
+        "/portfolio/g/badhi-splats-light.mp4",
+        "The temple's Gaussian splats, rendered with light",
+        1.77
+      ],
+      [
+        "/portfolio/g/badhi-temple-clean.png",
+        "One temple's splat after clean-up",
+        1.055
+      ],
+      [
+        "/portfolio/g/badhi-render-bts.mp4",
+        "Behind the scenes: an earlier rendering pass in the Vision Pro simulator",
+        1.778
+      ],
+      [
+        "/portfolio/g/badhi-mission.png",
+        "The mission behind the Bali Digital Heritage Initiative",
+        1.5
+      ],
+      [
         "/portfolio/g/badhi-hands-on.png",
         "Hands-on with a 3D-scanned temple",
         1.761
