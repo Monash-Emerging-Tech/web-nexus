@@ -236,7 +236,7 @@ export function mountShowcase(root: HTMLElement, layer: HTMLElement, P: Showcase
     ${p.links.length ? `<div class="lnk">${p.links.map(([l, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(l).toUpperCase()} ↗</a>`).join("")}</div>` : ""}</div>
   <div class="pan p-next" id="next" tabindex="0" role="link" aria-label="Next project: ${esc(n.t)}">
     <div class="media"><img src="${esc(n.img)}" alt="${esc(n.t)}"><span class="open-btn" aria-hidden="true">OPEN PROJECT →</span></div>${rollName(n.t)}
-    <div class="enter"><span class="etxt" id="entertxt">Click to open, or keep scrolling</span><div class="bar"><i id="enterbar"></i></div></div></div>`;
+    <div class="enter"><div class="bar"><i id="enterbar"></i></div></div></div>`;
     cams = [...track.querySelectorAll("figure.cam img,.p-next .media img")].map((el) => ({ el, box: el.parentElement, x: 0, y: 0, s: el.closest(".p-media") ? 0.25 : 1 }));
     const nx = $("#next");
     nx.addEventListener("click", () => { if (!dragged) goNext(); });
@@ -248,8 +248,7 @@ export function mountShowcase(root: HTMLElement, layer: HTMLElement, P: Showcase
   /* smooth wheel -> sideways; at the end, extra scroll charges the dive into the next project */
   let target = 0, raf = 0, dragged = false, over = 0; const OVER = 1100;
   const max = () => track.scrollWidth - track.clientWidth;
-  function paintOver() { const b = $("#enterbar"); if (!b) return; b.style.width = Math.min(100, (over / OVER) * 100) + "%";
-    $("#entertxt").textContent = over > OVER * 0.15 ? "Opening next project…" : "Click to open, or keep scrolling"; }
+  function paintOver() { const b = $("#enterbar"); if (!b) return; b.style.width = Math.min(100, (over / OVER) * 100) + "%"; }
   function push(v) { if (busy) return; if (target >= max() - 2 && v > 0) { over += v; paintOver(); if (over >= OVER) goNext(); return; } glide(target + v); }
   const tick = () => { const d = target - track.scrollLeft; if (Math.abs(d) < 0.5) { track.scrollLeft = target; raf = 0; return; } track.scrollLeft += d * 0.085; raf = requestAnimationFrame(tick); };
   const glide = (v) => { target = Math.max(0, Math.min(max(), v)); if (RM) { track.scrollLeft = target; return; } if (!raf) raf = requestAnimationFrame(tick); };
