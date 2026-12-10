@@ -46,7 +46,7 @@ export default async function Page({ params } : { params: Promise<{ slug: string
 				{pageContent && pageContent.content && pageContent.content.length > 0 && (
 					<div className="mt-8 border-t border-white/10 pt-12 flex flex-col gap-6 max-w-4xl">
 						<h2 className="text-3xl font-bold font-offbit-dot mb-4">Project Details</h2>
-						<div className="flex flex-col gap-4 text-white/80 leading-relaxed font-sans [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-semibold [&_p]:text-base [&_li]:text-base [&_a]:text-[#DC003B] [&_a]:underline">
+						<div className="flex flex-col gap-4 text-white/80 leading-relaxed font-exo2 [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-semibold [&_p]:text-base [&_li]:text-base [&_a]:text-[#DC003B] [&_a]:underline">
 							{pageContent.content.map((component) => (
 								<BlockHandler 
 									key={component.id} 

@@ -123,7 +123,7 @@ function ImageCardGrid({ items, columns = 3 }: { items: ImageCard[]; columns?: 2
               >
                 {item.name}
               </h3>
-              <p className="text-white/70 text-base leading-relaxed font-sans">
+              <p className="text-white/70 text-base leading-relaxed font-exo2">
                 {item.description}
               </p>
             </div>
@@ -214,7 +214,7 @@ export default async function CollaboratorsPage() {
                 <p className="font-offbit text-xl font-bold text-white">
                   {partner.name}
                 </p>
-                <p className="font-sans text-sm text-white/60">{partner.work}</p>
+                <p className="font-exo2 text-sm text-white/60">{partner.work}</p>
               </div>
             ))}
           </div>
@@ -228,7 +228,7 @@ export default async function CollaboratorsPage() {
             <h2 className="text-4xl md:text-6xl font-offbit font-bold uppercase">
               Build the Future with Us
             </h2>
-            <p className="text-white/75 text-lg md:text-xl font-sans max-w-2xl leading-relaxed">
+            <p className="text-white/75 text-lg md:text-xl font-exo2 max-w-2xl leading-relaxed">
               Whether you are an industry player looking to innovate, a researcher seeking
               developer collaboration, or a student team wanting to integrate immersive
               components - we would love to connect.
@@ -240,7 +240,7 @@ export default async function CollaboratorsPage() {
               <h3 className="font-offbit-dot text-3xl font-bold uppercase text-white">
                 Work With Us
               </h3>
-              <p className="font-sans text-white/70 leading-relaxed">
+              <p className="font-exo2 text-white/70 leading-relaxed">
                 Partner on a project, run a workshop with us, or bring MNET into your research
                 or product. Sponsorships and industry collaborations are managed by our
                 Operations team.
@@ -256,7 +256,7 @@ export default async function CollaboratorsPage() {
               <h3 className="font-offbit-dot text-3xl font-bold uppercase text-white">
                 Support MNET
               </h3>
-              <p className="font-sans text-white/70 leading-relaxed">
+              <p className="font-exo2 text-white/70 leading-relaxed">
                 Donations and sponsorships fund hardware, events and outreach - and put your
                 name in front of Monash&apos;s emerging-technology talent.
               </p>
