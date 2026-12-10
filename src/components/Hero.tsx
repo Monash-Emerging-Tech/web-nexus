@@ -228,15 +228,15 @@ const Hero: React.FC<HeroProps> = ({ flashbackUrls = [], upcomingEvent = null })
     <section className="relative w-full h-screen overflow-hidden bg-black flex justify-center items-center">
       <div className="absolute inset-0 z-0">
         <ContourMap flashbackUrls={flashbackUrls}>
-          <div className="w-full h-screen flex flex-col justify-center items-center md:items-start md:px-32 pointer-events-none">
-            <div className="md:w-[70%] p-4 flex flex-col md:gap-0 gap-2.5 text-white text-center md:text-left pointer-events-auto">
+          <div className="hero-stage w-full h-screen flex flex-col items-center md:items-start md:px-32 pointer-events-none">
+            <div className="hero-copy p-4 flex flex-col md:gap-0 gap-2.5 text-white text-center md:text-left pointer-events-auto">
               {eventActive && upcomingEvent && (
                 <p className="font-offbit font-bold md:text-2xl text-xs">
                   {upcomingEvent.title}: {date.days}d {date.hours}h {date.minutes}m{" "}
                   {date.seconds}s
                 </p>
               )}
-              <h1 id="hero-headline" className="font-offbit-dot font-bold md:text-7xl text-3xl leading-tight">
+              <h1 id="hero-headline" className="hero-headline font-offbit-dot font-bold text-3xl leading-tight">
                 MONASH NEXUS FOR <br className="hidden md:inline" /> EMERGING TECHNOLOGIES
               </h1>
               <h2 className="font-offbit font-bold md:text-2xl text-xs">

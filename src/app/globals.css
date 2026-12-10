@@ -340,6 +340,57 @@ Codepen for the effect: https://codepen.io/jh3y/pen/jOXgxaj
     backdrop-filter: blur(20px);
   }
 
+  /* Home hero layout (Hero.tsx). The navbar, event banner and social icons are
+     all fixed over the hero, so it centres its text in the space between them
+     rather than in the whole window. --hero-top tracks the navbar's (and, when
+     it's up, the banner's) bottom edge. */
+  .hero-stage {
+    --hero-top: 84px;
+    --hero-bottom: 72px;
+    padding-top: var(--hero-top);
+    padding-bottom: var(--hero-bottom);
+    justify-content: safe center;
+  }
+
+  body:has(.nav-event-banner) .hero-stage {
+    --hero-top: 188px;
+  }
+
+  @media (min-width: 768px) {
+    .hero-stage {
+      --hero-top: 124px;
+      --hero-bottom: 84px;
+    }
+
+    body:has(.nav-event-banner) .hero-stage {
+      --hero-top: 200px;
+    }
+
+    .hero-copy {
+      width: 100%;
+      container-type: inline-size;
+    }
+
+    /* Sized so "EMERGING TECHNOLOGIES" (~11.2em) stays on one line. */
+    .hero-headline {
+      font-size: min(4.5rem, 8.6cqw, 9vh);
+    }
+  }
+
+  /* Leave room for the .menu-preview side panel (296px + gutter). */
+  @media (min-width: 1280px) and (min-height: 600px) {
+    .hero-copy {
+      width: calc(100% - 280px);
+    }
+
+    /* Dead centre looks low under the navbar, so sit 40px higher. This
+       shrinks away when the window is too short to spare the room. */
+    .hero-stage::after {
+      content: "";
+      flex: 0 1 80px;
+    }
+  }
+
   /* Home hero "menu preview" (Navbar/MenuPreview.tsx): a lighter, see-through
      .mobile-menu-panel beside the headline. The panel itself is a transparent
      box sized by its content; the glass look lives on __glass so the deploy
@@ -409,6 +460,13 @@ Codepen for the effect: https://codepen.io/jh3y/pen/jOXgxaj
      beneath it, so leave the compact preview out while the banner is up. */
   @media (max-height: 819px) {
     body:has(.nav-event-banner) .menu-preview-compact {
+      display: none;
+    }
+  }
+
+  /* Without the banner, only very short windows run out of room for it. */
+  @media (max-height: 599px), (min-width: 768px) and (max-height: 699px) {
+    .menu-preview-compact {
       display: none;
     }
   }
