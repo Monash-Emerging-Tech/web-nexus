@@ -24,8 +24,8 @@ import { homeContent } from "@/content/home";
 import { SECTIONS } from "@/lib/sections";
 
 // Keep in sync with the .menu-preview media query in globals.css. 1280 is the
-// narrowest width where the hero text column (70% of the viewport minus its
-// 128px gutters) ends left of the panel with room to spare; the height floor
+// narrowest width where the hero text column (.hero-copy in globals.css) can
+// give up the panel's width and keep a full-size headline; the height floor
 // keeps it clear of the social icons on short laptop windows.
 const DESKTOP_QUERY = "(min-width: 1280px) and (min-height: 600px)";
 
